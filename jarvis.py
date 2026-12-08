@@ -862,7 +862,7 @@ Respond ONLY in valid JSON:
     contents = [{"role": ("user" if r["role"] == "user" else "model"), "parts": [{"text": r["content"]}]} for r in recent_list]
     contents.append({"role": "user", "parts": [{"text": user_msg}]})
 
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={GEMINI_API_KEY}"
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key={GEMINI_API_KEY}"
     payload = {
         "system_instruction": {"parts": [{"text": system_prompt}]},
         "contents": contents,
