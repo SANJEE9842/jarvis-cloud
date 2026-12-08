@@ -164,28 +164,29 @@ def send_real_whatsapp(to_number, name, message):
         return False, str(e)
 
 
-import os
-import requests
+def dispatch_alert(mode, message):
+  profile = fetch_profile()
+  phone = profile["phone"].strip()
+  name = profile["name"].strip() or "sanjeevan"
 
-
-def send_telegram_message(message: str):
-  bot_token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
-  chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
-
-  if not bot_token or not chat_id:
-    return False, "TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID is missing."
-
-  url = f"https://api.telegram.org/bot{bot_token}/sendMessage"
-  payload = {"chat_id": chat_id, "text": message}
-
-  try:
-    res = requests.post(url, json=payload, timeout=10)
-    data = res.json()
-    if res.status_code == 200 and data.get("ok"):
-      return True, "Telegram message sent!"
-    return False, data.get("description", f"HTTP {res.status_code}")
-  except Exception as e:
-    return False, str(e)
+  results = []
+  if mode in ("call", "all"):
+    ok, info = send_real_call(phone, name, message)
+    results.append(f"CALL: {'OK - ' if ok else 'ERR - '}{info}")
+  if mode in ("sms", "all"):
+    ok, info = send_telegram_message(
+        f"J.A.R.V.I.S SMS ALERT ({name}): {message}"
+    )
+    results.append(f"SMS (Telegram): {'OK - ' if ok else 'ERR - '}{info}")
+  if mode in ("whatsapp", "all"):
+    ok, info = send_telegram_message(
+        f"J.A.R.V.I.S WHATSAPP ALERT ({name}): {message}"
+    )
+    results.append(
+        f"WHATSAPP (Telegram): {'OK - ' if ok else 'ERR - '}{info}"
+    )
+  return results
+ 
 
 
 def dispatch_alert(mode, message):
@@ -193,7 +194,7 @@ def dispatch_alert(mode, message):
   phone = profile["phone"].strip()
   name = profile["name"].strip() or "sanjeevan"
 
-  results = []
+  results []
   if mode in ("call", "all"):
     ok, info = send_real_call(phone, name, message)
     results.append(f"CALL: {'OK - ' if ok else 'ERR - '}{info}")
